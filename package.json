@@ -1,0 +1,11 @@
+{
+  "name": "schemaloom",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source semantic ontology layer and PII-safe SQL validator for AI agents.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "setup": "node scripts/link-workspaces.mjs",
+    "test": "node --conditions=development --test packages/*/src/__tests__/*.test.ts apps/*/src/__tests__/*.test.ts"
+  }
+}
