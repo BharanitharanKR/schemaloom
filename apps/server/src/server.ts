@@ -87,6 +87,18 @@ export class SchemaLoomServer {
           });
           return;
         }
+        if (req.method === 'POST' && path === '/api/ontology/metrics') {
+          const metric = await readJson<SemanticMetric>(req);
+          this.metrics.push(metric);
+          sendJson(res, 201, { metric });
+          return;
+        }
+        if (req.method === 'POST' && path === '/api/ontology/annotations') {
+          const annotation = await readJson<ColumnAnnotation>(req);
+          this.annotations.push(annotation);
+          sendJson(res, 201, { annotation });
+          return;
+        }
         if (req.method === 'POST' && path === '/api/sql/validate') {
           const body = await readJson<{ sql: string }>(req);
           sendJson(res, 200, validateOntologySql(body.sql, this.getOntology()));

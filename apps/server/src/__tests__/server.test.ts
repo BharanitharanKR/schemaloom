@@ -56,6 +56,20 @@ describe('SchemaLoomServer end-to-end', () => {
         })
       ).json()) as { result: { content: Array<{ text: string }> } };
       assert.deepEqual(JSON.parse(allowed.result.content[0].text), [{ id: 1, tier: 'pro' }]);
+
+      await fetch(`${url}/api/ontology/annotations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ table: 'customers', column: 'tier', pii: true }),
+      });
+      const nowBlocked = (await (
+        await fetch(`${url}/api/sql/validate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sql: 'SELECT tier FROM customers' }),
+        })
+      ).json()) as { valid: boolean };
+      assert.equal(nowBlocked.valid, false);
     } finally {
       await server.close();
       db.close();
