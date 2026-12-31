@@ -1,0 +1,13 @@
+{
+  "name": "@schemaloom/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "schemaloom": "./src/index.ts"
+  },
+  "dependencies": {
+    "@schemaloom/introspect": "workspace:*",
+    "@schemaloom/ontology": "workspace:*"
+  }
+}
